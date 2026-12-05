@@ -15,6 +15,14 @@
                           repeatCount="indefinite"/>
     </circle>
 </svg>
+<script>
+    const systemLanguages = Object.getOwnPropertyDescriptor(Navigator.prototype, "languages");
+    Object.defineProperty(Navigator.prototype, "languages", Object.assign({}, systemLanguages, {
+        get: function () {
+            return window.__medicineLocale ? [window.__medicineLocale] : systemLanguages.get.call(this);
+        }
+    }));
+</script>
 <script type="application/javascript" src="webApp.js"></script>
 </body>
 </html>

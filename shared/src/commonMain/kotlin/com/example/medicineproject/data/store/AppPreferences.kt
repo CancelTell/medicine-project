@@ -19,6 +19,7 @@ private const val PREFERENCES_KEY = "preferences:v1"
 data class PreferencesState(
     val query: String = "",
     val darkTheme: Boolean = false,
+    val language: String? = null,
     val favorites: Map<String, String> = emptyMap(),
 )
 
@@ -36,6 +37,10 @@ class AppPreferences(
 
     fun setQuery(query: String) = update(_state.value.copy(query = query))
     fun toggleTheme() = update(_state.value.copy(darkTheme = !_state.value.darkTheme))
+    fun setLanguage(language: String) {
+        require(language in setOf("ru", "en"))
+        update(_state.value.copy(language = language))
+    }
 
     fun toggleFavorite(id: String, title: String) {
         val current = _state.value
