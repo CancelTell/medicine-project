@@ -20,6 +20,7 @@ compose.desktop {
         mainClass = "com.example.medicineproject.MainKt"
 
         nativeDistributions {
+            modules("java.net.http")
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.example.medicineproject"
             packageVersion = "1.0.0"

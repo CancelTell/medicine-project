@@ -6,12 +6,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class Navigator {
-    private var nextEntryId = 0L
-    private val _backStack = MutableStateFlow<List<Screen>>(listOf(Screen.ArticleList))
+open class Navigator(initialStack: List<Screen> = listOf(Screen.ArticleList)) {
+    private var nextEntryId = initialStack.filterIsInstance<Screen.ArticleDetail>().maxOfOrNull { it.entryId } ?: 0L
+    private val _backStack = MutableStateFlow(initialStack)
     val backStack: StateFlow<List<Screen>> = _backStack.asStateFlow()
 
-    fun open(screen: Screen) {
+    open fun open(screen: Screen) {
         val entry = when (screen) {
             is Screen.ArticleDetail -> screen.copy(entryId = ++nextEntryId)
             Screen.ArticleList -> screen
@@ -19,7 +19,13 @@ class Navigator {
         _backStack.update { it + entry }
     }
 
-    fun back() {
+    open fun back() {
         _backStack.update { stack -> if (stack.size > 1) stack.dropLast(1) else stack }
+    }
+
+    protected fun restore(stack: List<Screen>) {
+        require(stack.firstOrNull() == Screen.ArticleList)
+        nextEntryId = maxOf(nextEntryId, stack.filterIsInstance<Screen.ArticleDetail>().maxOfOrNull { it.entryId } ?: 0L)
+        _backStack.value = stack
     }
 }
