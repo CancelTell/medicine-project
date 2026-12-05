@@ -26,6 +26,10 @@ fun ArticleSearchBar(
         singleLine = true,
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = MaterialTheme.colorScheme.onSecondary,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSecondary,
+            focusedPlaceholderColor = MaterialTheme.colorScheme.onSecondary,
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSecondary,
             focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.secondary,
             cursorColor = MaterialTheme.colorScheme.primary,
