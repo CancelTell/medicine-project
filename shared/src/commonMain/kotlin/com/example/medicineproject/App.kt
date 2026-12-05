@@ -8,6 +8,8 @@ import androidx.compose.ui.Modifier
 import com.example.medicineproject.data.ArticleRepositoryImpl
 import com.example.medicineproject.data.api.PubMedApi
 import com.example.medicineproject.data.datasource.NetworkArticleDataSource
+import com.example.medicineproject.data.datasource.CachedArticleDataSource
+import com.example.medicineproject.data.store.createKeyValueStore
 import com.example.medicineproject.data.network.pubMedHttpClient
 import com.example.medicineproject.ui.detail.ArticleDetailViewModelFactory
 import com.example.medicineproject.domain.ArticleRepository
@@ -20,12 +22,13 @@ import com.example.medicineproject.ui.theme.MedicineAppTheme
 @Composable
 fun App() {
     MedicineAppTheme {
+        val store = remember { createKeyValueStore() }
         val client = remember { pubMedHttpClient(BuildKonfig.PUBMED_BASE_URL) }
         DisposableEffect(client) {
             onDispose { client.close() }
         }
-        val repository: ArticleRepository = remember(client) {
-            ArticleRepositoryImpl(NetworkArticleDataSource(PubMedApi(client)))
+        val repository: ArticleRepository = remember(client, store) {
+            ArticleRepositoryImpl(CachedArticleDataSource(NetworkArticleDataSource(PubMedApi(client)), store))
         }
         val navigator = remember { Navigator() }
         val listViewModelFactory = remember { ArticleListViewModelFactory(navigator, repository) }
