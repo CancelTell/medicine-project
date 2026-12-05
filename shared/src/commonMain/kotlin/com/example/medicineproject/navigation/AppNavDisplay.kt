@@ -10,6 +10,15 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
+import com.example.medicineproject.resources.Res
+import com.example.medicineproject.resources.select_article
+import com.example.medicineproject.ui.components.CenteredContent
+import org.jetbrains.compose.resources.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -26,6 +35,7 @@ import com.example.medicineproject.navigation.Screen
 
 private const val TRANSITION_MS = 300
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun AppNavDisplay(
     modifier: Modifier,
@@ -36,10 +46,14 @@ fun AppNavDisplay(
     onToggleFavorite: (String, String) -> Unit = { _, _ -> },
 ) {
     val backStack by navigator.backStack.collectAsStateWithLifecycle()
+    val listDetailStrategy = rememberListDetailSceneStrategy<Screen>(
+        backNavigationBehavior = BackNavigationBehavior.PopLatest,
+    )
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
         onBack = navigator::back,
+        sceneStrategies = listOf(listDetailStrategy),
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
@@ -48,12 +62,16 @@ fun AppNavDisplay(
         popTransitionSpec = { slide(SlideDirection.End) },
         predictivePopTransitionSpec = { slide(SlideDirection.End) },
         entryProvider = entryProvider {
-            entry<Screen.ArticleList> {
+            entry<Screen.ArticleList>(
+                metadata = ListDetailSceneStrategy.listPane(detailPlaceholder = {
+                    CenteredContent { Text(stringResource(Res.string.select_article)) }
+                }),
+            ) {
                 val viewModel: ArticleListViewModel = viewModel(factory = listViewModelFactory)
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 ArticleListScreen(state = state, onIntent = viewModel::onIntent)
             }
-            entry<Screen.ArticleDetail> { key ->
+            entry<Screen.ArticleDetail>(metadata = ListDetailSceneStrategy.detailPane()) { key ->
                 val viewModel: ArticleDetailViewModel = viewModel(
                     key = "detail-${key.entryId}",
                     factory = detailViewModelFactory,
