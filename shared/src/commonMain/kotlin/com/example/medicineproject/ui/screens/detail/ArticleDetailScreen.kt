@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.medicineproject.resources.Res
+import com.example.medicineproject.resources.add_favorite
+import com.example.medicineproject.resources.remove_favorite
 import com.example.medicineproject.resources.article_author
 import com.example.medicineproject.resources.article_not_found
 import com.example.medicineproject.resources.back
@@ -38,6 +40,8 @@ fun ArticleDetailScreen(
     state: ArticleDetailState,
     onIntent: (ArticleDetailIntent) -> Unit,
     modifier: Modifier = Modifier,
+    isFavorite: Boolean = false,
+    onFavoriteClick: () -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().padding(16.dp)) {
         Button(
@@ -53,7 +57,12 @@ fun ArticleDetailScreen(
             is ArticleDetailState.Error -> CenteredContent {
                 LoadErrorView(state.error, onRetry = { onIntent(ArticleDetailIntent.Retry) })
             }
-            is ArticleDetailState.Success -> ArticleDetailContent(state, onIntent)
+            is ArticleDetailState.Success -> {
+                Button(onClick = onFavoriteClick) {
+                    Text(stringResource(if (isFavorite) Res.string.remove_favorite else Res.string.add_favorite))
+                }
+                ArticleDetailContent(state, onIntent)
+            }
         }
     }
 }

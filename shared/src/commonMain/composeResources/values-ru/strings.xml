@@ -14,4 +14,12 @@
     <string name="no_related_articles">Связанные публикации не найдены.</string>
     <string name="publication_record">Запись PubMed и аннотация</string>
     <string name="error_request">PubMed отклонил запрос. Измените поиск и попробуйте ещё раз.</string>
+    <string name="app_title">Медицинские публикации</string>
+    <string name="favorites">Избранное</string>
+    <string name="favorites_empty">Нет сохранённых публикаций</string>
+    <string name="add_favorite">В избранное</string>
+    <string name="remove_favorite">Убрать из избранного</string>
+    <string name="toggle_theme">Сменить тему</string>
+    <string name="preferences_save_failed">Не удалось сохранить настройки. Проверьте свободное место.</string>
+    <string name="select_article">Выберите публикацию из списка</string>
 </resources>

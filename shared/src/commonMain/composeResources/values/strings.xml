@@ -14,4 +14,12 @@
     <string name="no_related_articles">No related publications found.</string>
     <string name="publication_record">PubMed record and abstract</string>
     <string name="error_request">PubMed rejected the request. Change your query and try again.</string>
+    <string name="app_title">Medical publications</string>
+    <string name="favorites">Favorites</string>
+    <string name="favorites_empty">No saved publications</string>
+    <string name="add_favorite">Add to favorites</string>
+    <string name="remove_favorite">Remove from favorites</string>
+    <string name="toggle_theme">Change theme</string>
+    <string name="preferences_save_failed">Could not save settings. Check available storage.</string>
+    <string name="select_article">Select a publication from the list</string>
 </resources>

@@ -1,9 +1,11 @@
 package com.example.medicineproject.data.store
 
 import platform.Foundation.NSUserDefaults
+import kotlinx.cinterop.ExperimentalForeignApi
 
 actual fun createKeyValueStore(): KeyValueStore = AppleKeyValueStore
 
+@OptIn(ExperimentalForeignApi::class)
 private object AppleKeyValueStore : KeyValueStore {
     private val preferences = NSUserDefaults.standardUserDefaults
 

@@ -32,6 +32,8 @@ fun AppNavDisplay(
     navigator: Navigator,
     listViewModelFactory: ArticleListViewModelFactory,
     detailViewModelFactory: ArticleDetailViewModelFactory,
+    favorites: Map<String, String> = emptyMap(),
+    onToggleFavorite: (String, String) -> Unit = { _, _ -> },
 ) {
     val backStack by navigator.backStack.collectAsStateWithLifecycle()
     NavDisplay(
@@ -58,7 +60,15 @@ fun AppNavDisplay(
                     extras = ArticleDetailViewModelFactory.extrasFor(key.id),
                 )
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                ArticleDetailScreen(state = state, onIntent = viewModel::onIntent)
+                ArticleDetailScreen(
+                    state = state,
+                    onIntent = viewModel::onIntent,
+                    isFavorite = key.id in favorites,
+                    onFavoriteClick = {
+                        val article = (state as? com.example.medicineproject.ui.detail.ArticleDetailState.Success)?.article
+                        if (article != null) onToggleFavorite(key.id, article.title)
+                    },
+                )
             }
         },
     )

@@ -10,10 +10,17 @@ import kotlin.reflect.KClass
 class ArticleListViewModelFactory(
     private val navigator: Navigator,
     private val repository: ArticleRepository,
+    private val readQuery: () -> String = { "" },
+    private val onQueryChanged: (String) -> Unit = {},
 ) : ViewModelProvider.Factory {
 
     override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T {
         @Suppress("UNCHECKED_CAST")
-        return ArticleListViewModel(navigator = navigator, repository = repository) as T
+        return ArticleListViewModel(
+            navigator = navigator,
+            repository = repository,
+            initialQuery = readQuery(),
+            onQueryChanged = onQueryChanged,
+        ) as T
     }
 }

@@ -24,8 +24,10 @@ class ArticleListViewModel(
     private val navigator: Navigator,
     private val repository: ArticleRepository,
     private val mappingDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    initialQuery: String = "",
+    private val onQueryChanged: (String) -> Unit = {},
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ArticleListState())
+    private val _state = MutableStateFlow(ArticleListState(query = initialQuery))
     val state: StateFlow<ArticleListState> = _state.asStateFlow()
     private var loadJob: Job? = null
     private var nextPageJob: Job? = null
@@ -41,6 +43,7 @@ class ArticleListViewModel(
             is ArticleListIntent.QueryChanged -> {
                 if (intent.value == _state.value.query) return
                 _state.update { it.copy(query = intent.value) }
+                onQueryChanged(intent.value)
                 load(debounce = true)
             }
             ArticleListIntent.Retry -> load()

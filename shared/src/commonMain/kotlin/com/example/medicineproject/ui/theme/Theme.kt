@@ -1,5 +1,6 @@
 package com.example.medicineproject.ui.theme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -25,10 +26,11 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun MedicineAppTheme(
+    darkTheme: Boolean = false,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = LightColorScheme,
+        colorScheme = if (darkTheme) darkColorScheme() else LightColorScheme,
         content = content
     )
 }
